@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, locales } from "@/i18n";
+import { site } from "@/site.config";
 import { ScrollDirector } from "@/stage/ScrollDirector";
 import { StageMount } from "@/stage/StageMount";
 import "../globals.css";
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!hasLocale(lang)) return {};
   const { meta } = getDictionary(lang);
   return {
+    metadataBase: new URL(site.url),
     title: meta.title,
     description: meta.description,
   };
