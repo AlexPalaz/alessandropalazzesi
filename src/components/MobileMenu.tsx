@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 
 type Props = {
+  /** The solution pages, listed first. */
+  solutions: { href: string; label: string }[];
   links: { href: string; label: string }[];
   openLabel: string;
   closeLabel: string;
@@ -10,9 +13,9 @@ type Props = {
 
 /**
  * Phone navigation: a button in the header that opens a full-height panel with
- * the section links. Wider screens show the links inline and hide this.
+ * the pages and the section links. Wider screens show the links inline and hide this.
  */
-export function MobileMenu({ links, openLabel, closeLabel }: Props) {
+export function MobileMenu({ solutions, links, openLabel, closeLabel }: Props) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
@@ -31,7 +34,7 @@ export function MobileMenu({ links, openLabel, closeLabel }: Props) {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-expanded={open}
@@ -53,21 +56,30 @@ export function MobileMenu({ links, openLabel, closeLabel }: Props) {
         <nav
           id={panelId}
           data-lenis-prevent
-          className="absolute inset-x-0 top-full flex h-[calc(100dvh-4rem)] flex-col bg-paper px-5 pt-6 pb-10"
+          className="absolute inset-x-0 top-full flex h-[calc(100dvh-4rem)] flex-col gap-6 overflow-y-auto bg-paper px-5 pt-5 pb-10 md:h-[calc(100dvh-88px)] md:px-16"
         >
           <ul className="flex flex-col border-t border-ink">
-            {links.map((link, index) => (
+            {solutions.map((link, index) => (
               <li key={link.href} className="border-b border-rule">
-                <a
+                <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-baseline gap-4 py-5 font-display text-[34px] leading-none font-semibold tracking-[-0.03em]"
+                  className="flex items-baseline gap-4 py-4 font-display text-[25px] leading-none font-semibold tracking-[-0.025em]"
                 >
                   <span className="w-7 font-mono text-[13px] font-normal tracking-normal text-cobalt">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {link.label}
-                </a>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="grid grid-cols-2 gap-x-6">
+            {links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center text-base">
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>

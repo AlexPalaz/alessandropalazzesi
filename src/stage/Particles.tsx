@@ -126,7 +126,8 @@ export function Particles({ count }: { count: number }) {
   useFrame((state, delta) => {
     const camera = state.camera as THREE.PerspectiveCamera;
     const { width, height } = state.size;
-    const compact = width < COMPACT_WIDTH;
+    // The window with its scrollbar, as CSS media queries count it: both must switch together.
+    const compact = window.innerWidth < COMPACT_WIDTH;
     const reduced = stage.reduced;
     const u = uniformsOf(points.current);
     if (!u) return;

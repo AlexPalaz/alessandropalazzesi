@@ -1,27 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { copyText } from "@/lib/copyText";
 
 type Labels = { copy: string; copied: string; copyLabel: string };
-
-/** Copies text to the clipboard, falling back to a hidden textarea where the Clipboard API is missing. */
-async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    const done = document.execCommand("copy");
-    area.remove();
-    return done;
-  }
-}
 
 /**
  * The email address with a copy button. A mailto link depends on the visitor
